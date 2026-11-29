@@ -3,6 +3,8 @@ Description="Systemd unit for Prometheus node-exporter"
 After=network.target
 
 [Service]
+Restart=on-failure
+RestartSec=5s
 User=node_exporter
 EnvironmentFile=/etc/{{ config_path }}/node_exporter
 ExecStart={{ dest_dir_file }}/node_exporter $OPTIONS
